@@ -1852,6 +1852,8 @@ Spelt,Špalda,🌾,grains,"An ancient type of wheat, eaten as whole grains or wh
         if (card) { card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); }
         $("mistakes").textContent = mistakes;
         say(ui().wrong(foodName(food), tr(category.label)), "bad");
+        // show the food's description so the player learns where it belongs
+        setTimeout(() => { if (!$("popup").open) openFoodPopup(food); }, 450);
       }
     }
 
